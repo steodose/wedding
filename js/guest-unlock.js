@@ -31,7 +31,7 @@
   }
 
   const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  // Ignore case, spaces, and punctuation: "Foggy Cable-Cars" = "foggycablecars".
+  // Ignore case, spaces, and punctuation: "Blue Sky-Day" = "blueskyday".
   const normalize = (pw) => pw.toLowerCase().replace(/[^a-z0-9]/g, '');
 
   function showLink(url) {
