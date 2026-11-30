@@ -853,6 +853,62 @@ select {
   margin-inline: auto;
 }
 
+/* Guest password unlock for the room-block link */
+.unlock-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.unlock-form[hidden],
+.unlock-reveal[hidden],
+.stay-card p[hidden] {
+  display: none;
+}
+
+.unlock-input {
+  flex: 1 1 220px;
+  max-width: 280px;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.unlock-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.stay-card .unlock-error {
+  color: #9b3d3d;
+  font-size: 0.85rem;
+  margin-top: var(--space-xs);
+}
+
+.stay-card .unlock-pending {
+  margin-top: var(--space-sm);
+  font-style: italic;
+}
+
+.unlock-reveal {
+  margin-top: var(--space-md);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .map-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <title>Accommodations — Danielle &amp; Stephan</title>
   <meta name="description" content="Where to stay for Danielle and Stephan's wedding in San Francisco.">
 
@@ -33,8 +34,8 @@
     <p class="eyebrow">Where to Stay</p>
     <h1>Accommodations</h1>
     <p class="page-hero-intro">
-      We are reserving a room block at one of our favorite hotels, The Jay.
-      We'd love to see you there. Please check back for more information.
+      We've reserved a room block at one of our favorite hotels, The Jay.
+      We'd love to see you there.
     </p>
   </header>
 
@@ -47,9 +48,27 @@
         <h2>The Jay</h2>
         <p class="stay-address">433 Clay Street · San Francisco, CA 94111</p>
         <p>
-          Room block details, rates, and a booking link are still being sorted
-          out. We'll post them here as soon as they're confirmed.
+          We have a block of rooms reserved at The Jay for our guests. Enter the
+          guest password from your invitation to get the booking link.
         </p>
+
+        <form id="unlock-form" class="unlock-form" autocomplete="off">
+          <label for="unlock-password" class="visually-hidden">Guest password</label>
+          <input type="password" id="unlock-password" class="unlock-input"
+                 placeholder="Guest password" required
+                 autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="submit" class="btn btn-solid">Unlock</button>
+        </form>
+        <p id="unlock-error" class="unlock-error" role="alert" hidden></p>
+
+        <p id="unlock-pending" class="unlock-pending" hidden>
+          The booking link is coming soon. Please check back.
+        </p>
+
+        <div id="unlock-reveal" class="unlock-reveal" hidden>
+          <a id="unlock-link" class="btn btn-solid" href="#"
+             target="_blank" rel="noopener noreferrer">Book Your Room</a>
+        </div>
       </div>
 
       <!-- ── Map ────────────────────────────────────────────── -->
@@ -116,6 +135,7 @@
   <!-- Scripts -->
   <script src="js/nav.js"></script>
   <script src="js/scroll-animations.js"></script>
+  <script src="js/guest-unlock.js"></script>
 
 </body>
 </html>
