@@ -770,6 +770,12 @@ select {
   grid-column: 2;
 }
 
+/* Space between multiple events on the same day */
+.schedule-detail + .schedule-time,
+.schedule-detail + .schedule-time + .schedule-detail {
+  margin-top: var(--space-md);
+}
+
 .schedule-detail h3 {
   margin-bottom: 0.35rem;
 }
@@ -811,6 +817,10 @@ select {
   .schedule-time,
   .schedule-detail {
     grid-column: 1;
+  }
+
+  .schedule-detail + .schedule-time + .schedule-detail {
+    margin-top: 0;
   }
 }
 
