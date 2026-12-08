@@ -544,7 +544,8 @@
   font-size: 0.95rem;
 }
 
-.rsvp-form {
+.rsvp-form,
+#guest-fields {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -624,6 +625,31 @@ select {
   color: var(--color-text);
 }
 
+/* Multi-select list (e.g. which events) */
+fieldset.form-group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.radio-option input[type="checkbox"],
 .radio-option input[type="radio"] {
   accent-color: var(--color-accent);
   width: 16px;

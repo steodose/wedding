@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <title>RSVP — Danielle & Stephan</title>
-  <meta name="description" content="RSVP to the wedding of Danielle and Stephan. Please respond by February 1, 2027.">
+  <meta name="description" content="RSVP to the wedding of Danielle and Stephan. Please respond by March 1, 2027.">
 
   <!-- Open Graph -->
   <meta property="og:title" content="RSVP — Danielle & Stephan">
@@ -42,28 +42,21 @@
       <!-- Intro -->
       <div class="rsvp-intro fade-in">
         <p>
-          Please respond by <strong>February 1, 2027</strong> so we can make sure
+          Please respond by <strong>March 1, 2027</strong> so we can make sure
           everything is perfect for your arrival. We're so excited to celebrate
           with you!
         </p>
       </div>
 
       <!-- ── Form ──────────────────────────────────────────── -->
-      <!--
-        ACTION: Replace "YOUR_FORMSPREE_ID" with your actual Formspree form ID.
-        Create a free account at https://formspree.io, create a new form,
-        and copy the endpoint (looks like: https://formspree.io/f/xyzabcde).
-        Paste that full URL as the action attribute below.
-      -->
       <form
         id="rsvp-form"
         class="rsvp-form fade-in"
-        action="https://formspree.io/f/YOUR_FORMSPREE_ID"
+        action="https://formspree.io/f/myejzpqk"
         method="POST"
       >
         <!-- Hidden fields for Formspree config -->
         <input type="hidden" name="_subject" value="New RSVP — Danielle & Stephan Wedding">
-        <input type="hidden" name="_replyto" value="">
         <!-- Honeypot anti-spam -->
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
@@ -121,42 +114,46 @@
 
         <!-- Guest fields (hidden when not attending) -->
         <div id="guest-fields">
-          <!-- Number of guests -->
-          <div class="form-row">
-            <div class="form-group">
-              <label for="guests">Number of Guests *</label>
-              <input
-                type="number"
-                id="guests"
-                name="guests"
-                min="1"
-                max="6"
-                placeholder="Including yourself"
-                data-required
-              >
+          <!-- Events -->
+          <fieldset class="form-group" id="events-group">
+            <legend>Which events will you attend? *</legend>
+            <div class="checkbox-group">
+              <label class="radio-option">
+                <input type="checkbox" name="events" value="Thursday Welcome Reception">
+                Thursday, April 15 · Welcome Reception
+              </label>
+              <label class="radio-option">
+                <input type="checkbox" name="events" value="Friday Wedding Ceremony">
+                Friday, April 16 · Wedding Ceremony
+              </label>
+              <label class="radio-option">
+                <input type="checkbox" name="events" value="Friday Wedding Reception">
+                Friday, April 16 · Wedding Reception
+              </label>
             </div>
-            <div class="form-group">
-              <label for="meal">Meal Preference *</label>
-              <select id="meal" name="meal" data-required>
-                <option value="" disabled selected>Select an option</option>
-                <option value="Chicken">Chicken</option>
-                <option value="Beef">Beef</option>
-                <option value="Fish">Fish</option>
-                <option value="Vegetarian">Vegetarian</option>
-                <option value="Vegan">Vegan</option>
-              </select>
-            </div>
+          </fieldset>
+
+          <!-- Plus-one -->
+          <div class="form-group">
+            <label for="guest-name">Guest's Full Name</label>
+            <input
+              type="text"
+              id="guest-name"
+              name="guest_name"
+              placeholder="Only if your invitation includes a guest"
+              autocomplete="off"
+            >
           </div>
 
           <!-- Dietary notes -->
           <div class="form-group">
             <label for="dietary">Dietary Restrictions or Allergies</label>
-            <input
-              type="text"
+            <textarea
               id="dietary"
               name="dietary"
-              placeholder="Gluten-free, nut allergy, etc. (leave blank if none)"
-            >
+              placeholder="Dinner will be served family style. Let us know about any allergies or restrictions for you or your guest (leave blank if none)."
+              rows="3"
+            ></textarea>
           </div>
         </div>
 
@@ -173,7 +170,7 @@
 
         <!-- Submit -->
         <button type="submit" class="rsvp-submit">Send RSVP</button>
-        <p class="deadline-note">RSVP deadline: February 1, 2027</p>
+        <p class="deadline-note">RSVP deadline: March 1, 2027</p>
 
       </form>
 

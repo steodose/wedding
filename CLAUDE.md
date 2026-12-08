@@ -8,7 +8,7 @@ A static wedding website for Danielle & Stephan. No build step, no package manag
 
 ## Running Locally
 
-Open `index.html` directly in a browser. No server required for any page except RSVP form submission (which hits Formspree and requires a real endpoint to be configured).
+Open `index.html` directly in a browser. No server required for any page except RSVP form submission (which posts to Formspree).
 
 To preview with a local server (avoids any file:// quirks):
 ```
@@ -21,7 +21,7 @@ python3 -m http.server 8080 --directory /Users/Stephan/wedding
 
 **Scroll animations** use Intersection Observer in `js/scroll-animations.js`. Add class `fade-in` to any element or `fade-in-group` to a container to animate children in sequence on scroll.
 
-**RSVP form** (`js/rsvp.js`) submits async to Formspree. The form action URL in `rsvp.html` must be updated to a real Formspree endpoint (`https://formspree.io/f/YOUR_ID`). Guest fields toggle visibility based on the attending radio buttons.
+**RSVP form** (`js/rsvp.js`) submits async to Formspree. The form action in `rsvp.html` points to the live Formspree endpoint `https://formspree.io/f/myejzpqk`. Guest fields toggle visibility based on the attending radio buttons.
 
 **CSS is split into two files:**
 - `css/main.css` — design tokens (CSS custom properties), reset, typography, nav, footer, shared utilities

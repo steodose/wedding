@@ -8,7 +8,7 @@
 
   if (!form) return;
 
-  // Toggle guest count field visibility based on attending
+  // Toggle event/guest/dietary fields based on attending
   const attendingYes = document.getElementById('attending-yes');
   const attendingNo  = document.getElementById('attending-no');
   const guestFields  = document.getElementById('guest-fields');
@@ -17,12 +17,21 @@
     const show = attendingYes && attendingYes.checked;
     if (guestFields) {
       guestFields.style.display = show ? '' : 'none';
-      // Disable required fields when hidden
-      guestFields.querySelectorAll('[data-required]').forEach(el => {
-        el.required = show;
-      });
     }
+    validateEvents();
   }
+
+  // When attending, at least one event checkbox must be ticked
+  const eventBoxes = form.querySelectorAll('input[name="events"]');
+
+  function validateEvents() {
+    const attending = attendingYes && attendingYes.checked;
+    const anyChecked = Array.from(eventBoxes).some(box => box.checked);
+    const msg = attending && !anyChecked ? 'Please choose at least one event.' : '';
+    if (eventBoxes[0]) eventBoxes[0].setCustomValidity(msg);
+  }
+
+  eventBoxes.forEach(box => box.addEventListener('change', validateEvents));
 
   if (attendingYes) attendingYes.addEventListener('change', updateGuestFields);
   if (attendingNo)  attendingNo.addEventListener('change', updateGuestFields);
@@ -38,6 +47,17 @@
     submitBtn.disabled = true;
 
     const data = new FormData(form);
+
+    // Send the chosen events as one readable line, and drop event/guest
+    // details entirely for guests who decline
+    const events = data.getAll('events');
+    data.delete('events');
+    if (attendingYes && attendingYes.checked) {
+      data.append('events', events.join(', '));
+    } else {
+      data.delete('guest_name');
+      data.delete('dietary');
+    }
 
     try {
       const res = await fetch(form.action, {
